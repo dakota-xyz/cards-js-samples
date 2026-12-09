@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dakota Cards.js — vanilla sample</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 520px; }
+      h1 { font-size: 1.25rem; }
+      h2 { font-size: 1rem; }
+      section { margin-block: 2rem; }
+      button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }
+      .row { display: flex; gap: 0.75rem; align-items: center; margin-top: 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Dakota Cards.js — vanilla</h1>
+
+    <section>
+      <!-- The documented `.dk-card` recipe: identical DOM to what the React
+           <CardDetails> component renders. The core paints the masked/revealed field
+           content into the id'd nodes named as the mount targets in main.ts. -->
+      <div class="dk-card">
+        <div class="dk-card__pan" id="pan"></div>
+        <div class="dk-card__row">
+          <div class="dk-card__group">
+            <span class="dk-card__label">VALID THRU</span>
+            <span class="dk-card__expiry"><span id="mm"></span>/<span id="yy"></span></span>
+          </div>
+          <div class="dk-card__group dk-card__group--cvv">
+            <span class="dk-card__label">CVV</span>
+            <span id="cvv"></span>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <button id="reveal">Reveal details</button>
+      </div>
+    </section>
+
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

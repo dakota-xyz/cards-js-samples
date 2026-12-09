@@ -1,0 +1,355 @@
+/*
+ * skerry. — a fictional neobank showing @dakota-xyz/cards-js under a fully custom
+ * design. Nothing here comes from the SDK's default stylesheet; the only SDK-rendered
+ * DOM is the per-field internals (`.dk-field__masked` / `.dk-field__frame`), styled at
+ * the bottom of this file.
+ *
+ * Palette: mist #eef3f4 · deep #0e3a46 · ink #16232a · glacier #9fc6cc · copper #a66a2e
+ */
+
+:root {
+  --sk-mist: #eef3f4;
+  --sk-deep: #0e3a46;
+  --sk-ink: #16232a;
+  --sk-glacier: #9fc6cc;
+  --sk-copper: #a66a2e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sk-mist);
+  color: var(--sk-ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.sk-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 48px 24px;
+}
+
+.sk-masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sk-wordmark {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  color: var(--sk-deep);
+}
+
+.sk-title {
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 30px;
+  letter-spacing: -0.01em;
+}
+
+.sk-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* ------------------------------------------------------------------------- */
+/* The flip card: portrait ISO-ratio card; the front is the brand face, the   */
+/* back carries the SDK mount targets. The flip is driven purely by state.    */
+
+.sk-card {
+  perspective: 1400px;
+  width: 290px;
+  height: 460px;
+}
+
+.sk-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.sk-card--flipped .sk-card__inner {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-card__inner {
+    transition: none;
+  }
+}
+
+.sk-card__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 32px rgba(14, 58, 70, 0.22);
+}
+
+.sk-card__front {
+  color: var(--sk-mist);
+  /* A cold horizon: deep water below, a paler band of sky at the top edge. */
+  background:
+    linear-gradient(175deg, rgba(159, 198, 204, 0.35) 0%, rgba(159, 198, 204, 0) 22%),
+    var(--sk-deep);
+}
+
+.sk-card__brand {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.sk-card__chip {
+  width: 38px;
+  height: 28px;
+  margin-top: 42px;
+  border-radius: 6px;
+  background: linear-gradient(140deg, var(--sk-glacier), #6f9aa1);
+}
+
+.sk-card__foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.sk-card__hint {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.sk-card__network {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.sk-card__back {
+  transform: rotateY(180deg);
+  background: #f7fafa;
+  border: 1px solid var(--sk-glacier);
+  gap: 22px;
+}
+
+.sk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sk-field--pan {
+  margin-top: 34px;
+}
+
+.sk-label {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sk-copper);
+}
+
+.sk-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.sk-value {
+  position: relative;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.sk-value--pan {
+  font-size: 16.5px;
+  display: block;
+}
+
+.sk-expiry {
+  display: inline-flex;
+  /* The embeds render their digits top-aligned in the frame box (the sizing slack sits
+     at the bottom), so the separator aligns to the same top-anchored line box as the
+     digits rather than centering on the taller frames. */
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.sk-slash {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 17px;
+  line-height: 1.3;
+  color: var(--sk-glacier);
+}
+
+.sk-card__note {
+  margin-top: auto;
+  font-size: 12px;
+  color: #5c7278;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Controls */
+
+.sk-reveal {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--sk-mist);
+  background: var(--sk-deep);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 28px;
+  cursor: pointer;
+}
+
+.sk-reveal:hover:not(:disabled) {
+  background: #155062;
+}
+
+.sk-reveal:focus-visible {
+  outline: 3px solid var(--sk-glacier);
+  outline-offset: 2px;
+}
+
+.sk-reveal:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.sk-error {
+  margin: 0;
+  font-size: 14px;
+  color: #9a3b2e;
+}
+
+/* ------------------------------------------------------------------------- */
+/* SDK field internals — the one piece of SDK-rendered DOM inside the design. */
+/* `.dk-field__masked` holds placeholder glyphs (only glimpsed mid-flip);     */
+/* `.dk-field__frame` hosts the processor iframe and MUST be explicitly       */
+/* sized when visible, or the frame balloons to the browser's 300×150         */
+/* iframe default and wrecks the layout.                                      */
+
+.sk-value .dk-field {
+  display: inline-flex;
+  align-items: center;
+  /* Above the copy mark, which sits under the frame's transparent tail. */
+  position: relative;
+  z-index: 1;
+}
+
+.sk-value .dk-field__masked {
+  white-space: nowrap;
+}
+
+.sk-value .dk-field__masked[hidden] {
+  display: none;
+}
+
+/* Hidden frames stay rendered (never display:none) so the processor's iframes get a
+   rendering lifecycle while they mount. */
+.sk-value .dk-field__frame[hidden] {
+  visibility: hidden;
+  position: absolute;
+  inset: 0;
+}
+
+.sk-value .dk-field__frame:not([hidden]) {
+  display: inline-block;
+  /* Must EXCEED the captured line box by a few pixels (the frames copy the hosts'
+     text styles): an exact fit lets fractional rounding overflow the embed page and
+     its own scrollbars appear over the digits. */
+  height: calc(1.3em + 4px);
+  line-height: 1.3;
+}
+
+.sk-value--pan .dk-field {
+  display: flex;
+}
+
+.sk-value--pan .dk-field__frame:not([hidden]) {
+  flex: 1 1 auto;
+  min-width: 15ch;
+  height: calc(1.3em + 4px);
+}
+
+.sk-expiry .dk-field__frame:not([hidden]) {
+  width: calc(2.8ch + 6px);
+}
+
+.sk-row .sk-field:last-child .dk-field__frame:not([hidden]) {
+  /* The tail past the digits covers the copy icon: clicks there land on the
+     transparent frame — the embed itself performs the copy. */
+  width: calc(3.8ch + 34px);
+}
+
+/* The copy affordance: rendered by the app UNDER the frame's transparent tail, so a
+   click on the icon is a click on the embed. The SDK's `copied` event flips it to a
+   check (see App.tsx). The injected field stacks above it (see `.sk-value .dk-field`). */
+.sk-copy {
+  position: absolute;
+  right: 2px;
+  /* Centered on the digits' line box (1.3em, top-anchored), not on the frame box —
+     the frame carries its overflow slack at the bottom. */
+  top: 0.65em;
+  transform: translateY(-50%);
+  z-index: 0;
+  display: inline-flex;
+  color: var(--sk-copper);
+  opacity: 0.75;
+}
+
+.sk-value[data-copied='true'] .sk-copy {
+  color: #3e8e6e;
+  opacity: 1;
+}
+
+/* While a visible frame is still empty the value is loading — pulse its slot. */
+.sk-value .dk-field__frame:not([hidden]):empty {
+  border-radius: 4px;
+  background: var(--sk-glacier);
+  opacity: 0.4;
+  animation: sk-loading 1.1s ease-in-out infinite;
+}
+
+@keyframes sk-loading {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-value .dk-field__frame:not([hidden]):empty {
+    animation: none;
+  }
+}
+

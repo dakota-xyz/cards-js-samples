@@ -1,0 +1,8 @@
+packages:
+  - vanilla
+  - react
+  - react-custom
+  - server
+
+allowBuilds:
+  esbuild: true

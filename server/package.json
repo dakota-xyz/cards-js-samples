@@ -1,0 +1,10 @@
+{
+  "name": "cards-js-sample-server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Session-minting backend-for-frontend for the Dakota Cards.js samples.",
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env index.mjs"
+  }
+}

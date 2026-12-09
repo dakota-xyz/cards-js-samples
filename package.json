@@ -1,0 +1,20 @@
+{
+  "name": "cards-js-samples",
+  "private": true,
+  "description": "Runnable samples for @dakota-xyz/cards-js.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.15.1",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "server": "pnpm --dir server start",
+    "vanilla": "pnpm --dir vanilla dev",
+    "react": "pnpm --dir react dev",
+    "react-custom": "pnpm --dir react-custom dev",
+    "typecheck": "pnpm -r --filter './vanilla' --filter './react' --filter './react-custom' exec tsc --noEmit",
+    "build": "pnpm -r --filter './vanilla' --filter './react' --filter './react-custom' build",
+    "check:hygiene": "bash scripts/check-hygiene.sh"
+  }
+}

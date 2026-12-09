@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      cards-js:
+        patterns: ['@dakota-xyz/cards-js']
+      tooling:
+        patterns: ['*']
+        exclude-patterns: ['@dakota-xyz/cards-js']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
