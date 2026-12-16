@@ -11,8 +11,8 @@ importers:
   react:
     dependencies:
       '@dakota-xyz/cards-js':
-        specifier: ^0.2.0
-        version: 0.2.0(react@18.3.1)
+        specifier: ^0.2.1
+        version: 0.2.1(react@18.3.1)
       react:
         specifier: ^18.3.0
         version: 18.3.1
@@ -42,8 +42,8 @@ importers:
   react-custom:
     dependencies:
       '@dakota-xyz/cards-js':
-        specifier: ^0.2.0
-        version: 0.2.0(react@18.3.1)
+        specifier: ^0.2.1
+        version: 0.2.1(react@18.3.1)
       react:
         specifier: ^18.3.0
         version: 18.3.1
@@ -81,8 +81,8 @@ importers:
   vanilla:
     dependencies:
       '@dakota-xyz/cards-js':
-        specifier: ^0.2.0
-        version: 0.2.0(react@18.3.1)
+        specifier: ^0.2.1
+        version: 0.2.1(react@18.3.1)
     devDependencies:
       typescript:
         specifier: ^5.5.0
@@ -179,8 +179,8 @@ packages:
     resolution: {integrity: sha512-kzo3lZUbI0gARA4QvhmOTH/aws2SrZ880ECQRIjPPSrdfBM0bZCkj1U7UN2fB0GNeXayqCiLVXa2+1jAhn377Q==}
     engines: {node: '>=6.9.0'}
 
-  '@dakota-xyz/cards-js@0.2.0':
-    resolution: {integrity: sha512-kJRru6gATnPsbtyxtaAq2pWeFy7X3WNop5OexhpOeCQd86NQ8/y9wk33hqYh1LSEmAN5agLmg6E8NvxsYCH1yg==}
+  '@dakota-xyz/cards-js@0.2.1':
+    resolution: {integrity: sha512-BwUXNM6pbA70dohe09wKKTv8A70Rkg1PsTGTvTZ8UEoB/Dv+axhN0ga4T2nhtN3vwyCmjgNmyua21gaDTS15MA==}
     engines: {node: '>=22.18'}
     peerDependencies:
       react: '>=18'
@@ -615,8 +615,8 @@ packages:
     engines: {node: '>=6'}
     hasBin: true
 
-  lithic-embed@0.1.0-beta.0:
-    resolution: {integrity: sha512-uWnN+6/2XJFtXkVRMTd0cIUlLRi4339mXuifhnoBgfbSKvkYN9Ly+cV76AyQjTJiWbU0RrUoHHc/i1vwdWWQLA==}
+  lithic-embed@0.1.0-beta.3:
+    resolution: {integrity: sha512-rduNtR0K8mb1RZneAEp4fJfd5xypk7YOo0tRMNyJxp/W+CZ5BmqmJYZNoX2odHDFuzRkbDcnhBRAPEkIyeglsQ==}
 
   loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
@@ -858,9 +858,9 @@ snapshots:
       '@babel/helper-string-parser': 7.29.17
       '@babel/helper-validator-identifier': 7.29.17
 
-  '@dakota-xyz/cards-js@0.2.0(react@18.3.1)':
+  '@dakota-xyz/cards-js@0.2.1(react@18.3.1)':
     dependencies:
-      lithic-embed: 0.1.0-beta.0
+      lithic-embed: 0.1.0-beta.3
     optionalDependencies:
       react: 18.3.1
 
@@ -1159,7 +1159,7 @@ snapshots:
 
   json5@2.2.3: {}
 
-  lithic-embed@0.1.0-beta.0:
+  lithic-embed@0.1.0-beta.3:
     dependencies:
       csstype: 3.2.4
       style-observer: 0.1.2
